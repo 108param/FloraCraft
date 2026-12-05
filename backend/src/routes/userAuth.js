@@ -91,7 +91,24 @@ router.post(
   "/login",
   authRateLimiter,
   [
-    body("email").isEmail().normalizeEmail().withMessage("Please enter a valid email"),
+    body("email")
+      .isString()
+      .withMessage("Please enter a valid email or admin username")
+      .bail()
+      .trim()
+      .custom((value) => {
+        const adminUsername = (process.env.ADMIN_USERNAME || "admin").trim();
+        const isAdmin = value.toLowerCase() === adminUsername.toLowerCase();
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        return isAdmin || isEmail;
+      })
+      .withMessage("Please enter a valid email or admin username")
+      .customSanitizer((value) => {
+        const adminUsername = (process.env.ADMIN_USERNAME || "admin").trim();
+        return value.toLowerCase() === adminUsername.toLowerCase()
+          ? adminUsername
+          : value.toLowerCase();
+      }),
     body("password").isString().isLength({ min: 8, max: 128 }).withMessage("Password must be 8-128 characters")
   ],
   handleValidationErrors,
@@ -100,7 +117,7 @@ router.post(
       const { email, password } = req.body;
 
       // Check if it's the admin logging in
-      const adminUsername = process.env.ADMIN_USERNAME || "admin";
+      const adminUsername = (process.env.ADMIN_USERNAME || "admin").trim();
       if (email === adminUsername) {
         const adminHash = process.env.ADMIN_PASSWORD_HASH;
         let isMatch = false;
@@ -519,8 +536,8 @@ router.get("/wishlist", userAuth, async (req, res, next) => {
 router.post("/wishlist/toggle", userAuth, async (req, res, next) => {
   try {
     const { productId } = req.body;
-    if (!productId) {
-      return res.status(400).json({ error: "Product ID is required" });
+    if (typeof productId !== "string" || !/^[a-f\d]{24}$/i.test(productId)) {
+      return res.status(400).json({ error: "A valid product ID is required" });
     }
 
     const plant = await Plant.findById(productId);
@@ -529,7 +546,7 @@ router.post("/wishlist/toggle", userAuth, async (req, res, next) => {
     }
 
     const user = req.user;
-    const index = user.wishlist.indexOf(productId);
+    const index = user.wishlist.findIndex(id => String(id).toLowerCase() === productId.toLowerCase());
 
     let added = false;
     if (index === -1) {
