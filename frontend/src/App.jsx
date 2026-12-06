@@ -135,15 +135,15 @@ function AppContent() {
           <div className="footer-social-section">
             <h4>Connect</h4>
             <div className="footer-socials">
-              <a href="mailto:visheshsingh074@gmail.com" title="Email" className="social-icon">📧</a>
-              <a href="https://github.com/Vishesh07s" target="_blank" rel="noreferrer" title="GitHub" className="social-icon">🐙</a>
-              <a href="https://linkedin.com/in/vishesh-singh-987a26336" target="_blank" rel="noreferrer" title="LinkedIn" className="social-icon">🔗</a>
+              <a href="mailto:paramjotsingh17dec06@gmail.com" title="Email" className="social-icon">📧</a>
+              <a href="https://github.com/108param" target="_blank" rel="noreferrer" title="GitHub" className="social-icon">🐙</a>
+              <a href="https://www.linkedin.com/in/paramjot-singh-0b8119374/" target="_blank" rel="noreferrer" title="LinkedIn" className="social-icon">🔗</a>
             </div>
           </div>
         </div>
         
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} FloraCraft. All rights reserved. | Built with ♥ by <strong>Vishesh Singh</strong></p>
+          <p>&copy; {new Date().getFullYear()} FloraCraft. All rights reserved. | Built with ♥ by <strong>Paramjot Singh</strong></p>
         </div>
       </footer>
     </div>
